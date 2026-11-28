@@ -1462,7 +1462,9 @@ set_property -name "auto_incremental_checkpoint" -value "1" -objects $obj
 set_property -name "strategy" -value "Vivado Synthesis Defaults" -objects $obj
 # set_property -name "strategy" -value "Flow_PerfOptimized_high" -objects $obj
 
-set_property -name "steps.synth_design.args.keep_equivalent_registers" -value "1" -objects $obj 
+set_property -name "steps.synth_design.args.no_retiming" -value "1" -objects $obj
+set_property -name "steps.synth_design.args.retiming" -value "0" -objects $obj
+set_property -name "steps.synth_design.args.keep_equivalent_registers" -value "0" -objects $obj
 
 # set the current synth run
 current_run -synthesis [get_runs synth_1]
@@ -1691,6 +1693,12 @@ set_property -name "strategy" -value "Performance_ExplorePostRoutePhysOpt" -obje
 set_property -name "steps.write_bitstream.args.readback_file" -value "0" -objects $obj
 set_property -name "steps.write_bitstream.args.verbose" -value "0" -objects $obj
 
+set_property -name "steps.opt_design.args.directive" -value "Explore" -objects $obj
+set_property -name "steps.place_design.args.directive" -value "ExtraTimingOpt" -objects $obj
+set_property -name "steps.phys_opt_design.is_enabled" -value "1" -objects $obj
+set_property -name "steps.phys_opt_design.args.directive" -value "AggressiveExplore" -objects $obj
+set_property -name "steps.route_design.args.directive" -value "Explore" -objects $obj
+set_property -name "steps.post_route_phys_opt_design.is_enabled" -value "1" -objects $obj
 set_property -name "steps.post_route_phys_opt_design.args.directive" -value "AggressiveExplore" -objects $obj
 
 # set the current impl run

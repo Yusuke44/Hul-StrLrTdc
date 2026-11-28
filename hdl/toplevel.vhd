@@ -133,7 +133,7 @@ architecture Behavioral of toplevel is
   signal tmp_nim_out      : std_logic_vector(NIM_OUT'range);
 
   -- Pipeline register for NIM output
-  -- signal reg_tmp_nim_out      : std_logic_vector(NIM_OUT'range);
+  signal reg_tmp_nim_out      : std_logic_vector(NIM_OUT'range);
 
     -- Impl --
   signal local_scr_reset    : std_logic;
@@ -600,14 +600,14 @@ architecture Behavioral of toplevel is
       Q => NIM_OUT(i),   -- 1-bit DDR output
       C => clk_slow,    -- 1-bit clock input
       CE => '1',  -- 1-bit clock enable input
-      D1 => tmp_nim_out(i),  -- 1-bit data input (positive edge)
-      D2 => tmp_nim_out(i),  -- 1-bit data input (negative edge)
+      -- D1 => tmp_nim_out(i),  -- 1-bit data input (positive edge)
+      -- D2 => tmp_nim_out(i),  -- 1-bit data input (negative edge)
       R => '0',    -- 1-bit reset input
-      S => '0'     -- 1-bit set input
+      S => '0',     -- 1-bit set input
 
       -- w/ Pipeline
-      -- D1 => reg_tmp_nim_out(i),  -- 1-bit data input (positive edge)
-      -- D2 => reg_tmp_nim_out(i),  -- 1-bit data input (negative edge)
+      D1 => reg_tmp_nim_out(i),  -- 1-bit data input (positive edge)
+      D2 => reg_tmp_nim_out(i)   -- 1-bit data input (negative edge)
     );
   end generate;
   
@@ -1372,7 +1372,13 @@ architecture Behavioral of toplevel is
       readyLocalBus	      => ready_LocalBus(kIOM.ID)
       );
 
-    --  reg_tmp_nim_out <= tmp_nim_out;
+      --  pipeline for NIM OUT
+  u_nimo_pipe : process(clk_slow)
+  begin
+    if(clk_slow'event and clk_slow = '1') then
+      reg_tmp_nim_out <= tmp_nim_out;
+    end if;
+  end process;
 
   -- MIG -------------------------------------------------------------------------------
 
