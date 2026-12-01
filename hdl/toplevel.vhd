@@ -654,12 +654,10 @@ architecture Behavioral of toplevel is
       );
   end generate;
 
-  u_DCR_NetAssign: entity mylib.DCR_NetAssign
+  u_DCR_NetAssign: entity mylib.DCR_NetAssign_strhul
   port map(
     mznInU  => mzn_u,
-    mznInD  => (others => '0'),
-    dcrOutU => dcr_u,
-    dcrOutD => open
+    dcrOutU => dcr_u
   );
 
   -- MIKUMARI --------------------------------------------------------------------------
