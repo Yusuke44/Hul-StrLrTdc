@@ -1255,7 +1255,7 @@ architecture Behavioral of toplevel is
     generic map(
       kTdcType        => "LRTDC",
       kNumInput       => kNumInput,
-      kDivisionRatio  => 6,
+      kDivisionRatio  => 8,
       enDEBUG         => false
     )
     port map(

@@ -84,6 +84,7 @@ build/
 !bit/*.bit
 !mcs/*.mcs
 checkpoints/
+scripts/
 #########
 # Ignore IP files
 #########
