@@ -512,6 +512,7 @@ architecture Behavioral of toplevel is
   signal clk_sys_locked     : std_logic;
   signal clk_miku_locked    : std_logic;
   signal clk_spi            : std_logic;
+  signal clk_gmii_rx        : std_logic;
 
 
   component clk_wiz_sys
@@ -600,8 +601,8 @@ architecture Behavioral of toplevel is
       Q => NIM_OUT(i),   -- 1-bit DDR output
       C => clk_slow,    -- 1-bit clock input
       CE => '1',  -- 1-bit clock enable input
-      -- D1 => tmp_nim_out(i),  -- 1-bit data input (positive edge)
-      -- D2 => tmp_nim_out(i),  -- 1-bit data input (negative edge)
+      --D1 => tmp_nim_out(i),  -- 1-bit data input (positive edge)
+      --D2 => tmp_nim_out(i),  -- 1-bit data input (negative edge)
       R => '0',    -- 1-bit reset input
       S => '0',     -- 1-bit set input
 
@@ -1475,6 +1476,13 @@ architecture Behavioral of toplevel is
       );
 
   -- SiTCP Inst ------------------------------------------------------------------------
+  --Newly added for StrHUL
+  u_BUFG_GmiiRx : BUFG
+  port map (
+    O => clk_gmii_rx,
+    I => PHY_RX_CLK
+  );
+  
   PHY_MDIO    <= mdio_out when(mdio_oe = '1') else 'Z';
   tcp_tx_clk  <= clk_sys;
   PHY_GTX_CLK <= clk_sys;
@@ -1522,7 +1530,8 @@ architecture Behavioral of toplevel is
         GMII_TXD          => PHY_TXD,   --: Tx data[7:0]
         GMII_TX_ER        => PHY_TXER,  --: TX error
         -- RX
-        GMII_RX_CLK       => PHY_RX_CLK, --: Rx clock
+        GMII_RX_CLK       => clk_gmii_rx, --: Rx clock
+        --GMII_RX_CLK       => PHY_RX_CLK,
         GMII_RX_DV        => PHY_RXDV,  --: Rx data valid
         GMII_RXD          => PHY_RXD,   --: Rx data[7:0]
         GMII_RX_ER        => PHY_RXER,  --: Rx error

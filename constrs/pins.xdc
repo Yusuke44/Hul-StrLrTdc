@@ -195,7 +195,7 @@ set_property PACKAGE_PIN AF7 [get_ports {MZN_UN[30]}]
 set_property PACKAGE_PIN AE8 [get_ports {MZN_UP[31]}]
 set_property PACKAGE_PIN AF8 [get_ports {MZN_UN[31]}]
 
-# Down slot -- TODO: Adjust to MIKUMARI : Need to check
+# Down slot
 # set_property PACKAGE_PIN Y8 [get_ports {MZN_Dp[0]}]
 # set_property PACKAGE_PIN Y7 [get_ports {MZN_Dn[0]}]
 # set_property PACKAGE_PIN Y11 [get_ports {MZN_Dp[1]}]
@@ -342,11 +342,11 @@ set_property IOSTANDARD LVCMOS33 [get_ports {MAIN_IN_U[*]}]
 # Down port --
 set_property IOSTANDARD LVCMOS33 [get_ports {MAIN_IN_D[*]}]
 
-# Mezzanine slot -- TODO: Adjust to MIKUMARI
+# Mezzanine slot
 # Up slot
 set_property IOSTANDARD LVDS [get_ports {MZN_UP[*]}]
 set_property DIFF_TERM true [get_ports {MZN_UP[*]}]
-# Down port -- Need to check
+# Down port
 # set_property IOSTANDARD LVDS [get_ports {MZN_DP[*]}]
 # set_property DIFF_TERM true [get_ports {MZN_DP[*]}]
 
@@ -370,7 +370,7 @@ set_property IOSTANDARD LVCMOS33 [get_ports PHY_GTX_CLK]
 set_property IOSTANDARD LVCMOS33 [get_ports PHY_CRS]
 set_property IOSTANDARD LVCMOS33 [get_ports PHY_COL]
 
-# J0 bus -- Maybe no need
+# J0 bus -- Maybe no need in StrHUL
 # set_property IOSTANDARD LVCMOS33 [get_ports J0RS*]
 # set_property IOSTANDARD LVCMOS33 [get_ports J0DS*]
 # set_property IOSTANDARD LVCMOS33 [get_ports J0DC*]

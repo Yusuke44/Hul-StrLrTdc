@@ -1,6 +1,5 @@
 
-# Best
-## mergerFront[0] : FIFO 0-15
+# # mergerFront[0] : FIFO 0-15
 # create_pblock pb_merge0
 # add_cells_to_pblock [get_pblocks pb_merge0] [get_cells {u_SLT_Inst/u_VitalBlock/gen_lrtdc.u_merger_block/gen_mergerFront[0].gen_last.u_mergerFront}]
 # add_cells_to_pblock [get_pblocks pb_merge0] [get_cells -regexp {u_SLT_Inst/u_VitalBlock/u_incoming_buffer/for_process\[([0-9]|1[0-5])\]\.u_incomingFifo}]
@@ -18,7 +17,7 @@
 # #set_property IS_SOFT FALSE [get_pblocks pb_merge1]
 # #set_property CONTAIN_ROUTING TRUE [get_pblocks pb_merge1]
 
-# ## mergerFront[2] + FIFO 32-47 : X1Y2
+# ## mergerFront[2] : FIFO 32-47
 # create_pblock pb_merge2
 # add_cells_to_pblock [get_pblocks pb_merge2] [get_cells {u_SLT_Inst/u_VitalBlock/gen_lrtdc.u_merger_block/gen_mergerFront[2].gen_last.u_mergerFront}]
 # add_cells_to_pblock [get_pblocks pb_merge2] [get_cells -regexp {u_SLT_Inst/u_VitalBlock/u_incoming_buffer/for_process\[(3[2-9]|4[0-7])\]\.u_incomingFifo}]
@@ -46,7 +45,7 @@
 # #set_property IS_SOFT FALSE [get_pblocks pb_merge4]
 # #set_property CONTAIN_ROUTING TRUE [get_pblocks pb_merge4]
 
-# ## mergerFront[5] + FIFO 80-95 : X0Y3
+# ## mergerFront[5] : FIFO 80-95
 # create_pblock pb_merge5
 # add_cells_to_pblock [get_pblocks pb_merge5] [get_cells {u_SLT_Inst/u_VitalBlock/gen_lrtdc.u_merger_block/gen_mergerFront[5].gen_last.u_mergerFront}]
 # add_cells_to_pblock [get_pblocks pb_merge5] [get_cells -regexp {u_SLT_Inst/u_VitalBlock/u_incoming_buffer/for_process\[(8[0-9]|9[0-5])\]\.u_incomingFifo}]
@@ -55,7 +54,7 @@
 # #set_property IS_SOFT FALSE [get_pblocks pb_merge5]
 # #set_property CONTAIN_ROUTING TRUE [get_pblocks pb_merge5]
 
-## mergerBack : center (between Y0 and Y4 pblocks)
+## mergerBack : center (Y2)
 create_pblock pb_mergeBack
 add_cells_to_pblock [get_pblocks pb_mergeBack] [get_cells {u_SLT_Inst/u_VitalBlock/gen_lrtdc.u_merger_block/u_mergerBack}]
 resize_pblock       [get_pblocks pb_mergeBack] -add {CLOCKREGION_X0Y2:CLOCKREGION_X1Y2}

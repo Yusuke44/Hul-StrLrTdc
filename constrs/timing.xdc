@@ -56,13 +56,16 @@ create_generated_clock -name clk_tdc1 [get_pins u_CdcmMan_Inst/inst/mmcm_adv_ins
 create_generated_clock -name clk_tdc2 [get_pins u_CdcmMan_Inst/inst/mmcm_adv_inst/CLKOUT4]
 create_generated_clock -name clk_tdc3 [get_pins u_CdcmMan_Inst/inst/mmcm_adv_inst/CLKOUT5]
 
+# GMII RX clock from external PHY (125 MHz)
+create_clock -period 8.000 -name clk_gmii_rx [get_ports PHY_RX_CLK]
+
 set_multicycle_path -setup -from [get_clocks clk_tdc3] -to [get_clocks clk_tdc0] 2
 
 #create_generated_clock -name clk_gmii1 [get_pins u_GtClockDist_Inst/core_clocking_i/mmcm_adv_inst/CLKOUT0]
 #create_generated_clock -name clk_gmii2 [get_pins u_GtClockDist_Inst/core_clocking_i/mmcm_adv_inst/CLKOUT1]
 
 #set_clock_groups -name async_sys_gmii -asynchronous -group clk_sys -group clk_indep -group clk_spi -group {clk_fast clk_slow clk_tdc0 clk_tdc1 clk_tdc2 clk_tdc3}
-set_clock_groups -name async_sys_gmii -asynchronous -group clk_sys -group clk_indep -group clk_spi -group {clk_fast clk_slow clk_tdc0 clk_tdc1 clk_tdc2 clk_tdc3}
+set_clock_groups -name async_sys_gmii -asynchronous -group clk_sys -group clk_indep -group clk_spi -group {clk_fast clk_slow clk_tdc0 clk_tdc1 clk_tdc2 clk_tdc3} -group clk_gmii_rx
 
 #2026/02/13 Test
 # set_clock_groups -name async_sys_gmii -asynchronous \
